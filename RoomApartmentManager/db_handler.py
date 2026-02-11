@@ -17,11 +17,11 @@ class DatabaseHandler:
     
     # ADSK Standard Parameters
     ADSK_PARAMS = {
-        'apartment_number': u'ADSK_Номер_квартиры',
-        'apartment_type': u'ADSK_Тип_квартиры',
-        'apartment_area': u'ADSK_Площадь_квартиры',
-        'living_area': u'ADSK_Площадь_жилая',
-        'room_count': u'ADSK_Количество_комнат'
+        'apartment_number': u'[ADSK_Номер квартиры]',
+        'apartment_type': u'[ADSK_Тип квартиры]',
+        'apartment_area': u'[ADSK_Площадь квартиры]',
+        'living_area': u'[ADSK_Площадь квартиры жилая]',
+        'room_count': u'[ADSK_Количество комнат]'
     }
     
     def __init__(self, db_path=None):
@@ -58,12 +58,12 @@ class DatabaseHandler:
                     File_Source TEXT NOT NULL,
                     Room_Name TEXT,
                     Room_Number TEXT,
-                    [ADSK_Номер_квартиры] TEXT,
-                    [ADSK_Тип_квартиры] TEXT,
-                    [ADSK_Площадь_квартиры] REAL,
+                    [ADSK_Номер квартиры] TEXT,
+                    [ADSK_Тип квартиры] TEXT,
+                    [ADSK_Площадь квартиры] REAL,
                     Area_Native REAL,
-                    [ADSK_Площадь_жилая] REAL,
-                    [ADSK_Количество_комнат] INTEGER,
+                    [ADSK_Площадь квартиры жилая] REAL,
+                    [ADSK_Количество комнат] INTEGER,
                     Last_Updated TEXT,
                     Error_Flag TEXT,
                     Error_Description TEXT
@@ -73,7 +73,7 @@ class DatabaseHandler:
             # Create index on apartment number for faster queries
             cursor.execute(u'''
                 CREATE INDEX IF NOT EXISTS idx_apartment_number
-                ON AllRooms ([ADSK_Номер_квартиры])
+                ON AllRooms ([ADSK_Номер квартиры])
             ''')
             
             # Create index on file source
@@ -86,11 +86,11 @@ class DatabaseHandler:
             cursor.execute(u'''
                 CREATE TABLE IF NOT EXISTS ApartmentSummary (
                     Apartment_ID TEXT PRIMARY KEY,
-                    [ADSK_Номер_квартиры] TEXT UNIQUE NOT NULL,
+                    [ADSK_Номер квартиры] TEXT UNIQUE NOT NULL,
                     File_Sources TEXT,
                     Room_Count INTEGER,
                     Calculated_Total_Area REAL,
-                    [ADSK_Площадь_квартиры] REAL,
+                    [ADSK_Площадь квартиры] REAL,
                     Area_Mismatch INTEGER,
                     Last_Updated TEXT,
                     Status TEXT
@@ -126,9 +126,9 @@ class DatabaseHandler:
                 - File_Source: Name of RVT file
                 - Room_Name: Logical room name
                 - Room_Number: Logical room number
-                - ADSK_Номер_квартиры: Apartment number (MANDATORY)
-                - ADSK_Тип_квартиры: Apartment type
-                - ADSK_Площадь_квартиры: Total apartment area
+                - ADSK_Номер квартиры: Apartment number (MANDATORY)
+                - ADSK_Тип квартиры: Apartment type
+                - ADSK_Площадь квартиры: Total apartment area
                 - Area_Native: Native Revit area
                 - And other ADSK parameters
         
@@ -152,9 +152,9 @@ class DatabaseHandler:
             error_desc = ""
             
             # Validation: Check for missing apartment number
-            if not room_data.get('ADSK_Номер_квартиры'):
+            if not room_data.get('ADSK_Номер квартиры'):
                 error_flag = "MISSING_APARTMENT_NUMBER"
-                error_desc = "Required field ADSK_Номер_квартиры is empty"
+                error_desc = "Required field ADSK_Номер квартиры is empty"
             
             room_data['Error_Flag'] = error_flag
             room_data['Error_Description'] = error_desc
@@ -165,21 +165,21 @@ class DatabaseHandler:
                 cursor.execute(u'''
                     INSERT INTO AllRooms (
                         Room_GUID, File_Source, Room_Name, Room_Number,
-                        [ADSK_Номер_квартиры], [ADSK_Тип_квартиры],
-                        [ADSK_Площадь_квартиры], Area_Native,
-                        [ADSK_Площадь_жилая], [ADSK_Количество_комнат],
+                        [ADSK_Номер квартиры], [ADSK_Тип квартиры],
+                        [ADSK_Площадь квартиры], Area_Native,
+                        [ADSK_Площадь квартиры жилая], [ADSK_Количество комнат],
                         Last_Updated, Error_Flag, Error_Description
                     ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ON CONFLICT(Room_GUID) DO UPDATE SET
                         File_Source = excluded.File_Source,
                         Room_Name = excluded.Room_Name,
                         Room_Number = excluded.Room_Number,
-                        [ADSK_Номер_квартиры] = excluded.[ADSK_Номер_квартиры],
-                        [ADSK_Тип_квартиры] = excluded.[ADSK_Тип_квартиры],
-                        [ADSK_Площадь_квартиры] = excluded.[ADSK_Площадь_квартиры],
+                        [ADSK_Номер квартиры] = excluded.[ADSK_Номер квартиры],
+                        [ADSK_Тип квартиры] = excluded.[ADSK_Тип квартиры],
+                        [ADSK_Площадь квартиры] = excluded.[ADSK_Площадь квартиры],
                         Area_Native = excluded.Area_Native,
-                        [ADSK_Площадь_жилая] = excluded.[ADSK_Площадь_жилая],
-                        [ADSK_Количество_комнат] = excluded.[ADSK_Количество_комнат],
+                        [ADSK_Площадь квартиры жилая] = excluded.[ADSK_Площадь квартиры жилая],
+                        [ADSK_Количество комнат] = excluded.[ADSK_Количество комнат],
                         Last_Updated = excluded.Last_Updated,
                         Error_Flag = excluded.Error_Flag,
                         Error_Description = excluded.Error_Description
@@ -188,12 +188,12 @@ class DatabaseHandler:
                     room_data.get('File_Source'),
                     room_data.get('Room_Name'),
                     room_data.get('Room_Number'),
-                    room_data.get('ADSK_Номер_квартиры'),
-                    room_data.get('ADSK_Тип_квартиры'),
-                    room_data.get('ADSK_Площадь_квартиры'),
+                    room_data.get('ADSK_Номер квартиры'),
+                    room_data.get('ADSK_Тип квартиры'),
+                    room_data.get('ADSK_Площадь квартиры'),
                     room_data.get('Area_Native'),
-                    room_data.get('ADSK_Площадь_жилая'),
-                    room_data.get('ADSK_Количество_комнат'),
+                    room_data.get('ADSK_Площадь квартиры жилая'),
+                    room_data.get('ADSK_Количество комнат'),
                     room_data.get('Last_Updated'),
                     error_flag,
                     error_desc
@@ -217,9 +217,9 @@ class DatabaseHandler:
                     cursor.execute(u'''
                         INSERT INTO AllRooms (
                             Room_GUID, File_Source, Room_Name, Room_Number,
-                            [ADSK_Номер_квартиры], [ADSK_Тип_квартиры],
-                            [ADSK_Площадь_квартиры], Area_Native,
-                            [ADSK_Площадь_жилая], [ADSK_Количество_комнат],
+                            [ADSK_Номер квартиры], [ADSK_Тип квартиры],
+                            [ADSK_Площадь квартиры], Area_Native,
+                            [ADSK_Площадь квартиры жилая], [ADSK_Количество комнат],
                             Last_Updated, Error_Flag, Error_Description
                         ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                     ''', (
@@ -227,12 +227,12 @@ class DatabaseHandler:
                         room_data.get('File_Source'),
                         room_data.get('Room_Name'),
                         room_data.get('Room_Number'),
-                        room_data.get('ADSK_Номер_квартиры'),
-                        room_data.get('ADSK_Тип_квартиры'),
-                        room_data.get('ADSK_Площадь_квартиры'),
+                        room_data.get('ADSK_Номер квартиры'),
+                        room_data.get('ADSK_Тип квартиры'),
+                        room_data.get('ADSK_Площадь квартиры'),
                         room_data.get('Area_Native'),
-                        room_data.get('ADSK_Площадь_жилая'),
-                        room_data.get('ADSK_Количество_комнат'),
+                        room_data.get('ADSK_Площадь квартиры жилая'),
+                        room_data.get('ADSK_Количество комнат'),
                         room_data.get('Last_Updated'),
                         error_flag,
                         error_desc
@@ -262,7 +262,7 @@ class DatabaseHandler:
             conn.row_factory = sqlite3.Row
             cursor = conn.cursor()
             
-            cursor.execute(u'SELECT * FROM AllRooms ORDER BY File_Source, [ADSK_Номер_квартиры]')
+            cursor.execute(u'SELECT * FROM AllRooms ORDER BY File_Source, [ADSK_Номер квартиры]')
             rooms = [dict(row) for row in cursor.fetchall()]
             
             conn.close()
@@ -276,7 +276,7 @@ class DatabaseHandler:
         Get all rooms belonging to specific apartment.
         
         Args:
-            apartment_number: ADSK_Номер_квартиры value
+            apartment_number: ADSK_Номер квартиры value
         
         Returns:
             List of room dictionaries
@@ -288,7 +288,7 @@ class DatabaseHandler:
             
             cursor.execute(u'''
                 SELECT * FROM AllRooms
-                WHERE [ADSK_Номер_квартиры] = ?
+                WHERE [ADSK_Номер квартиры] = ?
                 ORDER BY File_Source, Room_Number
             ''', (apartment_number,))
             
@@ -305,7 +305,7 @@ class DatabaseHandler:
         Calculate total apartment area from all rooms.
         
         Args:
-            apartment_number: ADSK_Номер_квартиры
+            apartment_number: ADSK_Номер квартиры
         
         Returns:
             Dictionary with calculation results and discrepancies
@@ -330,7 +330,7 @@ class DatabaseHandler:
             )
             
             # Get stored apartment area
-            stored_area = rooms[0].get('[ADSK_Площадь_квартиры]')
+            stored_area = rooms[0].get('ADSK_Площадь квартиры')
             
             # Check for mismatch (tolerance 0.1%)
             mismatch = False
@@ -371,10 +371,10 @@ class DatabaseHandler:
             
             # Get distinct apartments
             cursor.execute(u'''
-                SELECT DISTINCT [ADSK_Номер_квартиры]
+                SELECT DISTINCT [ADSK_Номер квартиры]
                 FROM AllRooms
-                WHERE [ADSK_Номер_квартиры] IS NOT NULL AND [ADSK_Номер_квартиры] != ''
-                ORDER BY [ADSK_Номер_квартиры]
+                WHERE [ADSK_Номер квартиры] IS NOT NULL AND [ADSK_Номер квартиры] != ''
+                ORDER BY [ADSK_Номер квартиры]
             ''')
             
             apartments = [row[0] for row in cursor.fetchall()]
@@ -396,7 +396,7 @@ class DatabaseHandler:
                 # Check for missing apartment number in child rooms
                 missing_apt_num = [
                     r for r in rooms
-                    if not r.get('ADSK_Номер_квартиры')
+                    if not r.get('ADSK_Номер квартиры')
                 ]
                 if missing_apt_num:
                     errors.append("MISSING_APARTMENT_NUMBER")

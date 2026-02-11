@@ -23,11 +23,11 @@ class RoomHarvester:
     
     # ADSK Parameter names (Russian)
     ADSK_PARAM_NAMES = {
-        'apartment_number': 'ADSK_Номер_квартиры',
-        'apartment_type': 'ADSK_Тип_квартиры',
-        'apartment_area': 'ADSK_Площадь_квартиры',
-        'living_area': 'ADSK_Площадь_жилая',
-        'room_count': 'ADSK_Количество_комнат'
+        'apartment_number': 'ADSK_Номер квартиры',
+        'apartment_type': 'ADSK_Тип квартиры',
+        'apartment_area': 'ADSK_Площадь квартиры',
+        'living_area': 'ADSK_Площадь квартиры жилая',
+        'room_count': 'ADSK_Количество комнат'
     }
     
     def __init__(self, doc, db_handler):
