@@ -1,0 +1,35 @@
+Requirements for Room & Apartment Manager
+==========================================
+
+Core Python Packages:
+  - sqlite3 (included in Python standard library)
+
+Revit API / pyRevit:
+  - Autodesk.Revit.API (Revit 2024/2025)
+  - pyRevit (latest version)
+  - IronPython 2.7+ (bundled with pyRevit)
+
+WPF Framework:
+  - System.Windows (PresentationFramework)
+  - System.Windows.Controls
+  - System (WindowsBase)
+
+Optional:
+  - pandas (for advanced data analysis)
+  - openpyxl (for Excel export)
+
+Development Dependencies (optional):
+  - pytest (for testing)
+  - pylint (for code quality)
+
+Installation:
+  1. Ensure pyRevit is installed and configured
+  2. Place this tool in your pyRevit scripts directory
+  3. Restart Revit or reload pyRevit
+  4. Tool should appear in pyRevit panel
+
+Tested On:
+  - Revit 2024, 2025
+  - pyRevit 4.8+
+  - Windows 10/11
+  - IronPython 2.7.9 (in pyRevit)

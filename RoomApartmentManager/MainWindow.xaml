@@ -1,0 +1,347 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Room &amp; Apartment Manager" Height="800" Width="1200"
+        WindowStartupLocation="CenterScreen"
+        Background="#F5F5F5"
+        ResizeMode="CanResizeWithGrip">
+    
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+        
+        <!-- Header -->
+        <Border Grid.Row="0" Background="#2C3E50" Padding="20">
+            <StackPanel>
+                <TextBlock Text="Room &amp; Apartment Manager" 
+                           FontSize="24" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="ADSK Standard Compliance · Multi-File Support · SQLite Database" 
+                           FontSize="12" Foreground="#BDC3C7" Margin="0,5,0,0"/>
+            </StackPanel>
+        </Border>
+        
+        <!-- Control Panel -->
+        <Grid Grid.Row="1" Background="White" Margin="10" >
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="Auto"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="Auto"/>
+            </Grid.ColumnDefinitions>
+            
+            <!-- Harvest Button -->
+            <Button Grid.Column="0" Name="HarvestButton" 
+                    Padding="15,10" Margin="5"
+                    Background="#27AE60" Foreground="White" FontWeight="Bold"
+                    Cursor="Hand" ToolTip="Scan rooms from active document and linked files">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="🔄" FontSize="14" Margin="0,0,8,0"/>
+                    <TextBlock Text="Harvest Rooms"/>
+                </StackPanel>
+            </Button>
+            
+            <!-- Refresh Button -->
+            <Button Grid.Column="1" Name="RefreshButton" 
+                    Padding="15,10" Margin="5"
+                    Background="#3498DB" Foreground="White" FontWeight="Bold"
+                    Cursor="Hand" ToolTip="Refresh data grid">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="🔃" FontSize="14" Margin="0,0,8,0"/>
+                    <TextBlock Text="Refresh"/>
+                </StackPanel>
+            </Button>
+            
+            <!-- Export Button -->
+            <Button Grid.Column="2" Name="ExportButton" 
+                    Padding="15,10" Margin="5"
+                    Background="#E67E22" Foreground="White" FontWeight="Bold"
+                    Cursor="Hand" ToolTip="Export data to CSV">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="💾" FontSize="14" Margin="0,0,8,0"/>
+                    <TextBlock Text="Export CSV"/>
+                </StackPanel>
+            </Button>
+            
+            <!-- Clear Data Button -->
+            <Button Grid.Column="3" Name="ClearButton" 
+                    Padding="15,10" Margin="5"
+                    Background="#E74C3C" Foreground="White" FontWeight="Bold"
+                    Cursor="Hand" ToolTip="Clear all harvested data">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="🗑️" FontSize="14" Margin="0,0,8,0"/>
+                    <TextBlock Text="Clear Data"/>
+                </StackPanel>
+            </Button>
+            
+            <!-- Status Text -->
+            <TextBlock Grid.Column="5" Name="StatusText" 
+                      VerticalAlignment="Center" Margin="10,0"
+                      Foreground="#7F8C8D" FontSize="12"/>
+        </Grid>
+        
+        <!-- Tab Control for different views -->
+        <TabControl Grid.Row="2" Margin="10" Background="White">
+            
+            <!-- Tab 1: Apartments Summary -->
+            <TabItem Header="Apartments Summary" Padding="15,10">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+                    
+                    <!-- Legend -->
+                    <Border Grid.Row="0" Background="#ECF0F1" Padding="10" Margin="0,0,0,10">
+                        <StackPanel Orientation="Horizontal">
+                            <Border Background="#E74C3C" Width="15" Height="15" Margin="0,0,5,0"/>
+                            <TextBlock Text="Has Errors" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                            
+                            <Border Background="#F39C12" Width="15" Height="15" Margin="0,0,5,0"/>
+                            <TextBlock Text="Area Mismatch" Margin="0,0,15,0" VerticalAlignment="Center"/>
+                            
+                            <Border Background="#27AE60" Width="15" Height="15" Margin="0,0,5,0"/>
+                            <TextBlock Text="Valid" VerticalAlignment="Center"/>
+                        </StackPanel>
+                    </Border>
+                    
+                    <!-- DataGrid -->
+                    <DataGrid Grid.Row="1" Name="ApartmentsGrid" 
+                             AutoGenerateColumns="False" 
+                             CanUserAddRows="False"
+                             CanUserDeleteRows="False"
+                             GridLinesVisibility="All"
+                             AlternatingRowBackground="#F9F9F9"
+                             Background="White">
+                        
+                        <DataGrid.Columns>
+                            <!-- Apartment Number -->
+                            <DataGridTextColumn Header="Apartment #" 
+                                              Binding="{Binding apartment_number}" 
+                                              Width="100" 
+                                              IsReadOnly="True"/>
+                            
+                            <!-- Room Count -->
+                            <DataGridTextColumn Header="Rooms" 
+                                              Binding="{Binding room_count}" 
+                                              Width="60" 
+                                              IsReadOnly="True"/>
+                            
+                            <!-- Calculated Area -->
+                            <DataGridTextColumn Header="Calc. Area" 
+                                              Binding="{Binding calculated_area, StringFormat={}{0:F2}}" 
+                                              Width="100" 
+                                              IsReadOnly="True"/>
+                            
+                            <!-- Stored Area -->
+                            <DataGridTextColumn Header="Stored Area" 
+                                              Binding="{Binding stored_area, StringFormat={}{0:F2}}" 
+                                              Width="100" 
+                                              IsReadOnly="True"/>
+                            
+                            <!-- Mismatch -->
+                            <DataGridTextColumn Header="Difference" 
+                                              Binding="{Binding mismatch_value, StringFormat={}{0:F2}}" 
+                                              Width="100" 
+                                              IsReadOnly="True"/>
+                            
+                            <!-- Files -->
+                            <DataGridTextColumn Header="Source Files" 
+                                              Binding="{Binding file_sources}" 
+                                              Width="200" 
+                                              IsReadOnly="True"/>
+                            
+                            <!-- Errors -->
+                            <DataGridTextColumn Header="Errors" 
+                                              Binding="{Binding errors}" 
+                                              Width="*" 
+                                              IsReadOnly="True"/>
+                        </DataGrid.Columns>
+                        
+                        <DataGrid.RowStyle>
+                            <Style TargetType="DataGridRow">
+                                <Setter Property="Background" Value="White"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding has_errors}" Value="True">
+                                        <Setter Property="Background" Value="#FADBD8"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </DataGrid.RowStyle>
+                    </DataGrid>
+                </Grid>
+            </TabItem>
+            
+            <!-- Tab 2: All Rooms -->
+            <TabItem Header="All Rooms" Padding="15,10">
+                <DataGrid Name="RoomsGrid" 
+                         AutoGenerateColumns="False" 
+                         CanUserAddRows="False"
+                         CanUserDeleteRows="False"
+                         GridLinesVisibility="All"
+                         AlternatingRowBackground="#F9F9F9"
+                         Background="White">
+                    
+                    <DataGrid.Columns>
+                        <!-- File Source -->
+                        <DataGridTextColumn Header="File" 
+                                          Binding="{Binding File_Source}" 
+                                          Width="150" 
+                                          IsReadOnly="True"/>
+                        
+                        <!-- Room Name -->
+                        <DataGridTextColumn Header="Room Name" 
+                                          Binding="{Binding Room_Name}" 
+                                          Width="120" 
+                                          IsReadOnly="True"/>
+                        
+                        <!-- Room Number -->
+                        <DataGridTextColumn Header="Room #" 
+                                          Binding="{Binding Room_Number}" 
+                                          Width="80" 
+                                          IsReadOnly="True"/>
+                        
+                        <!-- Apartment Number -->
+                        <DataGridTextColumn Header="Apartment #" 
+                                          Binding="{Binding ADSK_Номер_квартиры}" 
+                                          Width="100" 
+                                          IsReadOnly="True"/>
+                        
+                        <!-- Apartment Type -->
+                        <DataGridTextColumn Header="Apt. Type" 
+                                          Binding="{Binding ADSK_Тип_квартиры}" 
+                                          Width="100" 
+                                          IsReadOnly="True"/>
+                        
+                        <!-- Area -->
+                        <DataGridTextColumn Header="Area" 
+                                          Binding="{Binding Area_Native, StringFormat={}{0:F2}}" 
+                                          Width="80" 
+                                          IsReadOnly="True"/>
+                        
+                        <!-- Apartment Area -->
+                        <DataGridTextColumn Header="Apt. Area" 
+                                          Binding="{Binding ADSK_Площадь_квартиры, StringFormat={}{0:F2}}" 
+                                          Width="100" 
+                                          IsReadOnly="True"/>
+                        
+                        <!-- Error -->
+                        <DataGridTextColumn Header="Error" 
+                                          Binding="{Binding Error_Description}" 
+                                          Width="*" 
+                                          IsReadOnly="True"/>
+                    </DataGrid.Columns>
+                    
+                    <DataGrid.RowStyle>
+                        <Style TargetType="DataGridRow">
+                            <Setter Property="Background" Value="White"/>
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding Error_Flag}" Value="MISSING_APARTMENT_NUMBER">
+                                    <Setter Property="Background" Value="#FADBD8"/>
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </DataGrid.RowStyle>
+                </DataGrid>
+            </TabItem>
+            
+            <!-- Tab 3: Validation Log -->
+            <TabItem Header="Validation Log" Padding="15,10">
+                <DataGrid Name="ValidationLogGrid" 
+                         AutoGenerateColumns="False" 
+                         CanUserAddRows="False"
+                         CanUserDeleteRows="False"
+                         GridLinesVisibility="All"
+                         AlternatingRowBackground="#F9F9F9"
+                         Background="White">
+                    
+                    <DataGrid.Columns>
+                        <!-- Timestamp -->
+                        <DataGridTextColumn Header="Timestamp" 
+                                          Binding="{Binding Timestamp}" 
+                                          Width="180" 
+                                          IsReadOnly="True"/>
+                        
+                        <!-- File -->
+                        <DataGridTextColumn Header="File" 
+                                          Binding="{Binding File_Source}" 
+                                          Width="150" 
+                                          IsReadOnly="True"/>
+                        
+                        <!-- Error Type -->
+                        <DataGridTextColumn Header="Error Type" 
+                                          Binding="{Binding Error_Type}" 
+                                          Width="150" 
+                                          IsReadOnly="True"/>
+                        
+                        <!-- Error Message -->
+                        <DataGridTextColumn Header="Message" 
+                                          Binding="{Binding Error_Message}" 
+                                          Width="*" 
+                                          IsReadOnly="True"/>
+                    </DataGrid.Columns>
+                </DataGrid>
+            </TabItem>
+            
+            <!-- Tab 4: Statistics -->
+            <TabItem Header="Statistics" Padding="15,10">
+                <StackPanel Orientation="Vertical" Margin="20">
+                    <StackPanel Orientation="Horizontal" Margin="0,10">
+                        <TextBlock Text="Total Apartments:" FontSize="14" FontWeight="Bold" Width="200"/>
+                        <TextBlock Name="StatsApartmentsCount" Text="0" FontSize="14"/>
+                    </StackPanel>
+                    
+                    <StackPanel Orientation="Horizontal" Margin="0,10">
+                        <TextBlock Text="Total Rooms:" FontSize="14" FontWeight="Bold" Width="200"/>
+                        <TextBlock Name="StatsRoomsCount" Text="0" FontSize="14"/>
+                    </StackPanel>
+                    
+                    <StackPanel Orientation="Horizontal" Margin="0,10">
+                        <TextBlock Text="Apartments with Errors:" FontSize="14" FontWeight="Bold" Width="200"/>
+                        <TextBlock Name="StatsErrorCount" Text="0" FontSize="14" Foreground="#E74C3C"/>
+                    </StackPanel>
+                    
+                    <StackPanel Orientation="Horizontal" Margin="0,10">
+                        <TextBlock Text="Validation Issues:" FontSize="14" FontWeight="Bold" Width="200"/>
+                        <TextBlock Name="StatsValidationCount" Text="0" FontSize="14"/>
+                    </StackPanel>
+                    
+                    <StackPanel Orientation="Horizontal" Margin="0,10">
+                        <TextBlock Text="Last Updated:" FontSize="14" FontWeight="Bold" Width="200"/>
+                        <TextBlock Name="StatsLastUpdated" Text="Never" FontSize="14"/>
+                    </StackPanel>
+                </StackPanel>
+            </TabItem>
+        </TabControl>
+        
+        <!-- Status Bar -->
+        <Border Grid.Row="3" Background="#34495E" Padding="15">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0" Name="DetailStatusText" 
+                          Foreground="White" FontSize="11"/>
+                
+                <StackPanel Grid.Column="1" Orientation="Horizontal">
+                    <TextBlock Name="LoadingIndicator" 
+                              Foreground="#F39C12" FontSize="12" 
+                              Visibility="Collapsed">
+                        <Run Text="⏳ Processing..."/>
+                    </TextBlock>
+                    <TextBlock Name="SuccessIndicator" 
+                              Foreground="#27AE60" FontSize="12" 
+                              Visibility="Collapsed">
+                        <Run Text="✓ Ready"/>
+                    </TextBlock>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</Window>
