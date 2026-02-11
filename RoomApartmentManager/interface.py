@@ -11,7 +11,7 @@ clr.AddReference('PresentationCore')
 clr.AddReference('WindowsBase')
 clr.AddReference('System.Xml')
 
-from System.Windows import Window, Application, MessageBox, MessageBoxButton, MessageBoxResult
+from System.Windows import Window, Application, MessageBox, MessageBoxButton, MessageBoxResult, MessageBoxImage
 from System.Windows.Controls import DataGrid
 from System.Collections.ObjectModel import ObservableCollection
 from System import EventHandler
@@ -254,7 +254,7 @@ class MainWindowLogic:
         try:
             summary = self.db.get_apartments_summary()
             
-            collection = ObservableCollection()
+            collection = ObservableCollection[object]()
             for apt in summary:
                 collection.Add(apt)
             
@@ -268,7 +268,7 @@ class MainWindowLogic:
         try:
             rooms = self.db.get_all_rooms()
             
-            collection = ObservableCollection()
+            collection = ObservableCollection[object]()
             for room in rooms:
                 collection.Add(room)
             
